@@ -1,0 +1,232 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/*
+ * IM Fell English (SIL OFL 1.1, app/assets/fonts/im_fell_english_OFL.txt) in two parts: the letters the
+ * site itself uses, and the accented ones a player's name may need. The old-style 1 reads as a letter I,
+ * so digits come from Noto Serif.
+ */
+@font-face {
+  font-family: "IM Fell English";
+  font-display: swap;
+  src: url("../fonts/im-fell-english-latin.woff2") format("woff2");
+  unicode-range: U+20-2F, U+3A-7E, U+A0, U+2009, U+2018-2019, U+201C-201D, U+2026;
+}
+@font-face {
+  font-family: "IM Fell English";
+  font-display: swap;
+  src: url("../fonts/im-fell-english-ext.woff2") format("woff2");
+  unicode-range: U+A1-17F, U+2010-2017, U+201A-201B, U+201E-2025, U+2027-2044;
+}
+@font-face {
+  font-family: "Valaria Digits";
+  font-display: swap;
+  size-adjust: 92%;
+  src: url("../fonts/noto-serif-digits.woff2") format("woff2");
+  unicode-range: U+30-39;
+}
+/* System faces stretched to the same width and height, so nothing moves when the real one arrives. */
+@font-face {
+  font-family: "Fell Fallback";
+  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif"), local("Tinos");
+  size-adjust: 102.5%;
+  ascent-override: 88.4%;
+  descent-override: 34.9%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Fell Fallback";
+  src: local("Noto Serif"), local("NotoSerif");
+  size-adjust: 86.3%;
+  ascent-override: 105%;
+  descent-override: 41.5%;
+  line-gap-override: 0%;
+}
+
+@theme static {
+  --font-sans: "Valaria Digits", "IM Fell English", "Fell Fallback", serif;
+
+  --color-ink-0: #0a0a0a;
+  --color-ink-1: #121212;
+  --color-ink-2: #1e1d1b;
+  --color-ink-3: #2b2926;
+  --color-stone: #6e6a62;
+
+  /* Text, bright to dim */
+  --color-parch-50: #f4efe4;
+  --color-parch-100: #e6dfcf;
+  --color-parch-200: #d3cab8;
+  --color-parch-300: #bcb3a1;
+  --color-parch-400: #a39a88;
+  --color-parch-500: #837b6c;
+  --color-parch-600: #6e6a62;
+  --color-parch-700: #4a4741;
+  --color-parch-800: #2b2926;
+  --color-parch-900: #1e1d1b;
+  --color-parch-950: #0a0a0a;
+
+  /* Torchlight, the one accent */
+  --color-torch-50: #fdf5e6;
+  --color-torch-100: #f9e6c4;
+  --color-torch-200: #f0c987;
+  --color-torch-300: #e6b770;
+  --color-torch-400: #d9a35a;
+  --color-torch-500: #c08a48;
+  --color-torch-600: #a8743a;
+  --color-torch-700: #825828;
+  --color-torch-800: #5c3e1c;
+  --color-torch-900: #3c2912;
+  --color-torch-950: #211608;
+}
+
+:root,
+.dark {
+  color-scheme: dark;
+  --bar: 68px;
+  --gutter: clamp(20px, 5vw, 72px);
+  --ui-radius: 0rem;
+  --ui-primary: var(--color-torch-400);
+  --ui-bg: var(--color-ink-0);
+  --ui-bg-muted: var(--color-ink-1);
+  --ui-bg-elevated: var(--color-ink-2);
+  --ui-bg-accented: var(--color-ink-3);
+  --ui-bg-inverted: var(--color-parch-100);
+  --ui-border: var(--color-ink-3);
+  --ui-border-muted: var(--color-ink-3);
+  --ui-border-accented: var(--color-ink-3);
+  --ui-text-dimmed: var(--color-parch-400);
+  --ui-text-muted: var(--color-parch-300);
+  --ui-text-toned: var(--color-parch-200);
+  --ui-text: var(--color-parch-200);
+  --ui-text-highlighted: var(--color-parch-100);
+  --ui-text-inverted: var(--color-ink-0);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink-0);
+    text-size-adjust: 100%;
+    scroll-padding-top: var(--bar);
+  }
+  body {
+    background: var(--color-ink-0);
+    color: var(--color-parch-200);
+    font: 400 1.3125rem/1.45 var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--color-parch-100);
+    font-weight: 400;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2.75rem, 5vw, 4.5rem);
+  }
+  h2 {
+    font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-torch-200);
+    outline-offset: 3px;
+  }
+}
+
+@utility wrap {
+  width: min(100% - 2 * var(--gutter), 1296px);
+  margin-inline: auto;
+}
+
+/* Pixel art is only ever shown at whole-number scale, with hard edges. */
+@utility pixels {
+  display: block;
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+/* The site's button: a flat key with a darker foot that goes down when pressed. */
+@utility key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 20px 7px;
+  border-radius: 0;
+  font-size: 1.3125rem;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  &:active {
+    transform: translateY(2px);
+  }
+  &:focus-visible {
+    outline: 3px solid var(--color-torch-200);
+    outline-offset: 3px;
+  }
+}
+@utility key-large {
+  min-height: 56px;
+  padding: 6px 28px 9px;
+  font-size: 1.5rem;
+}
+@utility key-torch {
+  background: var(--color-torch-400);
+  color: var(--color-ink-0);
+  box-shadow: inset 0 -4px 0 var(--color-torch-600);
+  &:hover,
+  &:active,
+  &[aria-current="page"] {
+    background: var(--color-torch-200);
+  }
+}
+@utility key-stone {
+  min-width: 140px;
+  background: var(--color-ink-2);
+  color: var(--color-parch-100);
+  box-shadow: inset 0 0 0 2px var(--color-stone);
+  &:hover {
+    background: var(--color-ink-2);
+    box-shadow: inset 0 0 0 2px var(--color-torch-400);
+  }
+}
+@utility key-bare {
+  background: none;
+  color: var(--color-parch-200);
+  &:hover {
+    background: var(--color-ink-2);
+    color: var(--color-torch-200);
+  }
+  &:disabled {
+    background: none;
+    color: var(--color-stone);
+    opacity: 1;
+  }
+}
+
+/* The pages below the front page start the same way. */
+@utility page {
+  padding-block: 56px 64px;
+  @media (width <= 820px) {
+    padding-block: 32px 40px;
+  }
+}
+
+@media (width <= 820px) {
+  :root {
+    --bar: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
