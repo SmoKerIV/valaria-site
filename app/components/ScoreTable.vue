@@ -8,7 +8,7 @@ import { resultOf } from '~/data/scoreboard'
 const PER_PAGE = 10
 
 /** A row without a run is a placeholder while the runs load. */
-interface Row { id: number, run?: Run }
+interface Row { run?: Run }
 
 const { scoreboardUrl, scoreboardBody } = useRuntimeConfig().public
 const state = shallowRef<'loading' | 'ready' | 'failed'>('loading')
@@ -39,10 +39,10 @@ onMounted(load)
 const start = computed(() => (page.value - 1) * PER_PAGE)
 const rows = computed<Row[]>(() => {
   if (state.value === 'loading')
-    return Array.from({ length: PER_PAGE }, (_, id) => ({ id }))
+    return Array.from({ length: PER_PAGE }, () => ({}))
   if (state.value === 'failed')
     return []
-  return runs.value.slice(start.value, start.value + PER_PAGE).map(run => ({ id: run.place, run }))
+  return runs.value.slice(start.value, start.value + PER_PAGE).map(run => ({ run }))
 })
 const range = computed(() => {
   if (state.value === 'loading')
@@ -95,7 +95,7 @@ const tableUi = {
     <div class="board" :class="{ filled: rows.length }">
       <UTable
         :data="rows" :columns="columns" :ui="tableUi" :aria-busy="state === 'loading'"
-        :get-row-id="(row: Row) => String(row.id)" caption="Runs, best first"
+        :get-row-id="(_: Row, index: number) => String(index)" caption="Runs, best first"
         :meta="{ class: { tr: row => [row.original.run?.won && 'won', (row.original.run?.place ?? 99) <= 3 && 'top'].filter(Boolean).join(' ') } }"
       >
         <template #rank-cell="{ row: { original: { run } } }">
