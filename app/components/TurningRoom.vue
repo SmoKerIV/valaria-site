@@ -20,13 +20,15 @@ const SIDES = [
   side7,
 ]
 const DRAG_STEP = 60
+const WITHOUT_SCRIPTS = `<img class="pixels on" src="${side0}" width="960" height="540" alt="The party and their enemies in a torch-lit dungeon room">`
 
 const room = useTemplateRef('room')
 const stage = useTemplateRef('stage')
 const shown = shallowRef(0)
 const announced = shallowRef('')
-// The first side comes with the page. The two next to the one on show are fetched ahead of a turn.
-const loaded = reactive(new Set([0]))
+// Nothing loads until the room is near the screen: loading="lazy" starts far too early on a slow line, and
+// takes it from the picture at the top. After that, the two sides next to the one on show are kept ready.
+const loaded = reactive(new Set<number>())
 
 const side = (index: number) => (index + SIDES.length) % SIDES.length
 
@@ -111,10 +113,12 @@ function release() {
       <template v-for="(src, index) in SIDES" :key="src">
         <img
           v-if="loaded.has(index)" class="pixels" :class="{ on: index === shown, flat: index % 2 }"
-          :src="src" width="960" height="540" draggable="false" :loading="index ? undefined : 'lazy'" :data-side="index"
+          :src="src" width="960" height="540" draggable="false" :data-side="index"
           :alt="index === shown ? 'The party and their enemies in a torch-lit dungeon room' : ''"
         >
       </template>
+      <!-- As raw HTML: Vue would build the picture, and fetch it, even with scripts on. -->
+      <noscript v-html="WITHOUT_SCRIPTS" />
     </div>
     <div class="wrap pointer-events-none relative">
       <h2>See it from every side</h2>
@@ -152,7 +156,7 @@ function release() {
 .stage:active {
   cursor: grabbing;
 }
-img {
+.stage :deep(img) {
   position: absolute;
   top: 20px;
   left: calc(54% - 480px * var(--px));
@@ -162,11 +166,11 @@ img {
   pointer-events: none;
   filter: brightness(1.15);
 }
-img.on {
+.stage :deep(img.on) {
   opacity: 1;
 }
 /* The straight-on sides are flatter: keep them clear of the text. */
-img.flat {
+.stage :deep(img.flat) {
   translate: 0 22px;
 }
 .wrap {
@@ -195,7 +199,7 @@ img.flat {
   .room {
     height: 880px;
   }
-  img {
+  .stage :deep(img) {
     top: 0;
   }
   .wrap {
@@ -213,11 +217,11 @@ img.flat {
   .stage {
     top: 176px;
   }
-  img {
+  .stage :deep(img) {
     top: 0;
     left: calc(50% - 480px);
   }
-  img.flat {
+  .stage :deep(img.flat) {
     translate: none;
   }
   .wrap {

@@ -41,6 +41,8 @@ for (const page of pages) {
   // is registered on the pages too, which never use it.
   const html = readFileSync(page, 'utf8')
     .replaceAll(' style=""', '')
+    // Every page is complete without its scripts, so its picture and font go first.
+    .replaceAll(/<(?:link rel="modulepreload"|script type="module")(?![^>]*fetchpriority)/g, '$& fetchpriority="low"')
     .replaceAll(/@font-face\s*\{[^}]*Valaria Card[^}]*\}/g, '')
   writeFileSync(page, html)
   for (const [, attributes, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
