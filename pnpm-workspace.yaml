@@ -1,0 +1,22 @@
+minimumReleaseAgeExcludePrune: true
+trustPolicy: no-downgrade
+shellEmulator: true
+
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+  vue-demi: true
+  # These only offer to install notes for coding agents.
+  '@nuxtjs/robots': false
+  '@nuxtjs/sitemap': false
+  nuxt-og-image: false
+  nuxt-schema-org: false
+  vue-router: false
+
+# Build tools ask for older versions with published advisories. None of this reaches the site.
+overrides:
+  tar: ^8.0.2
+  minimatch@<11: ^11.0.8
+  katex: ^0.18.2
