@@ -98,9 +98,8 @@ b {
 }
 li a,
 p a {
-  display: inline-block;
-  margin: -7px -4px;
-  padding: 7px 4px;
+  margin-inline: -4px;
+  padding: 9px 4px; /* a taller target, without moving the lines */
   color: var(--color-parch-100);
   text-decoration: underline 1px;
   text-underline-offset: 0.2em;
@@ -140,7 +139,8 @@ p a:hover {
   .platform {
     flex: 1;
     min-width: 0;
-    padding-inline: 12px;
+    padding-inline: 8px;
+    font-size: min(1.5rem, 5.8vw);
   }
   .band {
     justify-content: center;
