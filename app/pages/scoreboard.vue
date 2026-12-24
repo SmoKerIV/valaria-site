@@ -16,7 +16,7 @@ useSiteSeo({
     <div class="wrap">
       <h1>Scoreboard</h1>
       <p class="mt-3 mb-6">
-        Each player’s best run. To join, turn on Share my runs under Board on the title screen.
+        Each player’s best run. To join, turn on Share my runs under Board on the title screen, then start a run while online. The server checks every run before it counts.
       </p>
       <ScoreTable />
     </div>
