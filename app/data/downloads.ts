@@ -5,7 +5,7 @@ const file = (name: string) => `${RELEASES}/download/${name}`
 
 export const RELEASE_PAGE = RELEASES
 
-export const GAME_VERSION = '0.9.5'
+export const GAME_VERSION = '0.9.6'
 
 export const DOWNLOADS = {
   windows: file('Valaria-windows.zip'),
