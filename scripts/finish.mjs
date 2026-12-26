@@ -27,6 +27,9 @@ for (const name of [
   'enemies',
   'scoreboard',
   'download',
+  'privacy',
+  'terms',
+  'credits',
   '404',
 ]) {
   if (!existsSync(join(OUT, `${name}.html`)))

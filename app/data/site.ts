@@ -11,3 +11,12 @@ export const NAV = [
   { label: 'Enemies', to: '/enemies' },
   { label: 'Scoreboard', to: '/scoreboard' },
 ] as const
+
+export const FOOTER_NAV = [
+  { label: 'Privacy', to: '/privacy' },
+  { label: 'Terms', to: '/terms' },
+  { label: 'Credits', to: '/credits' },
+] as const
+
+/** Where people can write to the developer. */
+export const CONTACT = { label: 'bakeralazzawi.com', url: 'https://bakeralazzawi.com' } as const

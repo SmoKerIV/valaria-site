@@ -10,6 +10,8 @@ const file = (name: string) => `${SITE.url}/get/${name}`
 
 export const RELEASE_PAGE = RELEASES
 
+export const LICENCES = `${RELEASES}/download/LICENSES.txt`
+
 export const GAME_VERSION = '0.9.6'
 
 export const DOWNLOADS = {

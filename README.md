@@ -34,6 +34,7 @@ build they came from. The build stops if `NUXT_PUBLIC_SCOREBOARD_URL` is missing
 ## Where things are
 
 - `app/pages`: the pages. `app/error.vue` is the 404 page.
+- `app/pages/privacy.vue` says what is recorded and for how long. Change it, and its date, whenever that changes.
 - `app/data`: the words and facts the pages show: enemies, party, downloads.
 - `app/assets/css/main.css`: colours, type and the button.
 - `scripts/finish.mjs`: runs after the build. Hashes, headers and compression.

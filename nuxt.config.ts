@@ -23,6 +23,9 @@ const SITEMAP_PAGES = {
   '/enemies': ['app/pages/enemies.vue', 'app/data/enemies.ts'],
   '/scoreboard': ['app/pages/scoreboard.vue', 'app/components/ScoreTable.vue'],
   '/download': ['app/pages/download.vue', 'app/data/downloads.ts'],
+  '/privacy': ['app/pages/privacy.vue'],
+  '/terms': ['app/pages/terms.vue'],
+  '/credits': ['app/pages/credits.vue'],
 }
 
 const scoreboardPath = process.env.NUXT_PUBLIC_SCOREBOARD_URL
