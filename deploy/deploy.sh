@@ -41,8 +41,9 @@ snippets=/etc/nginx/snippets
 backup=/var/backups/valaria/$ID
 www=/var/www/valaria
 
-nginx -V 2>&1 | grep -q http_gzip_static_module || { echo "This nginx has no gzip_static module."; exit 1; }
-nginx -T 2>/dev/null | grep -q '^ *include .*snippets/valaria-site.conf;' \
+# Not grep -q: it stops reading at the first match, which can end nginx early and count as a failure.
+nginx -V 2>&1 | grep http_gzip_static_module >/dev/null || { echo "This nginx has no gzip_static module."; exit 1; }
+nginx -T 2>/dev/null | grep '^ *include .*snippets/valaria-site.conf;' >/dev/null \
   || { echo "The server's site file does not include snippets/valaria-site.conf. Add that line to it first."; exit 1; }
 
 mkdir -p "$backup"
