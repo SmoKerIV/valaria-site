@@ -74,6 +74,15 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'manifest', href: '/site.webmanifest' },
       ],
+      script: [
+        // Visitor stats: our own Umami, without cookies. data-domains keeps local visits out.
+        {
+          'src': '/stats/t.js',
+          'defer': true,
+          'data-website-id': '61031dc6-e198-480b-90b5-401e8ec9c689',
+          'data-domains': new URL(SITE.url).hostname,
+        },
+      ],
     },
   },
 
@@ -141,7 +150,10 @@ export default defineNuxtConfig({
     defaultLocale: 'en',
     trailingSlash: false,
   },
-  robots: { credits: false },
+  robots: {
+    credits: false,
+    disallow: ['/get/'],
+  },
   sitemap: {
     zeroRuntime: true,
     credits: false,
