@@ -39,6 +39,8 @@ build they came from. The build stops if `NUXT_PUBLIC_SCOREBOARD_URL` is missing
 - `scripts/finish.mjs`: runs after the build. Hashes, headers and compression.
 - `deploy`: the nginx rules, and the script that puts a build on the server. It reads the server from
   `deploy/.env` (see `deploy/.env.example`).
+- `deploy/downloads`: download stats. The download links go through `/get/` on the site, nginx logs each one and
+  sends the visitor on to GitHub, and a small service passes the log to Umami. `install.sh` sets it up.
 
 ## Fonts
 

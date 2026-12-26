@@ -1,0 +1,29 @@
+[Unit]
+Description=Sends Valaria's downloads to Umami
+After=network.target nginx.service
+
+[Service]
+ExecStart=/usr/bin/python3 -I /usr/local/lib/valaria-downloads/send.py
+Environment=DOWNLOADS_LOG=/var/log/nginx/valaria-downloads.log
+Environment=UMAMI_URL=http://127.0.0.1:3002
+Environment=UMAMI_WEBSITE=61031dc6-e198-480b-90b5-401e8ec9c689
+Environment=SITE_HOST=valaria.bakeralazzawi.com
+Restart=always
+RestartSec=10
+
+# It reads one log and talks to one local address, so it gets nothing else.
+DynamicUser=yes
+SupplementaryGroups=adm
+StateDirectory=valaria-downloads
+ProtectSystem=strict
+ProtectHome=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,7 +1,12 @@
-/** Every download comes from the latest release of this repository. The file names stay the same in every release. */
+import { SITE } from './site'
+
 const RELEASES = 'https://github.com/SmoKerIV/valaria-site/releases/latest'
 
-const file = (name: string) => `${RELEASES}/download/${name}`
+/**
+ * Every download comes from the latest release of this repository. The site's own address counts it first and
+ * then sends the visitor there: see /get/ in deploy/nginx.conf, which lists these names too.
+ */
+const file = (name: string) => `${SITE.url}/get/${name}`
 
 export const RELEASE_PAGE = RELEASES
 
