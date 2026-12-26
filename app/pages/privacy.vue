@@ -37,7 +37,10 @@ useSiteSeo({
       </p>
 
       <h2>The scoreboard</h2>
-      <p>Nothing is sent to the scoreboard until you enter a name in the game. Once you join, the game sends:</p>
+      <p>
+        The game asks for a name before you play, and sends nothing to the scoreboard until you give one. After that, it
+        sends every run you start while online:
+      </p>
       <ul>
         <li>the name you chose</li>
         <li>a random ID made on your computer</li>
