@@ -56,6 +56,10 @@ useSchemaOrg([
           <li><b>Windows:</b> choose More info, then Run anyway.</li>
           <li><b>Mac:</b> try to open it once, then go to System Settings, Privacy &amp; Security, and choose Open Anyway.</li>
         </ul>
+        <p class="record">
+          We record downloads, including your IP address and device, to see who the game reaches. More under
+          <NuxtLink to="/privacy">Privacy</NuxtLink>.
+        </p>
       </div>
       <div class="band" aria-hidden="true">
         <PixelSprite v-for="hero in PARTY" :key="hero.name" class="relative" :src="hero.sprite" alt="" />
@@ -91,6 +95,10 @@ ul {
 }
 li + li {
   margin-top: 10px;
+}
+.record {
+  margin-top: 36px;
+  color: var(--color-parch-300);
 }
 b {
   font-weight: 400;
