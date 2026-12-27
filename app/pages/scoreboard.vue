@@ -14,7 +14,7 @@ useSiteSeo({
 <template>
   <section class="page">
     <div class="wrap">
-      <h1>Scoreboard</h1>
+      <h1>Valaria scoreboard</h1>
       <p class="mt-3 mb-6">
         Each player’s best run. To join, pick a name when the game asks for one, then start a run while online. The server checks every run before it counts.
       </p>

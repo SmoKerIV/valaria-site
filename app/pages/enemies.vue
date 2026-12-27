@@ -20,7 +20,7 @@ const EAGER = 8
   <div>
     <section class="page">
       <div class="wrap">
-        <h1>Enemies</h1>
+        <h1>Enemies of Valaria</h1>
         <p class="mt-3">
           Thirteen kinds, and how the game tells you to fight them.
         </p>

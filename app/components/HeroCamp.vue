@@ -25,12 +25,12 @@ useHead({
     </div>
     <div class="wrap relative">
       <h1>Four go down.<br>Bring four back.</h1>
-      <p>A hard, turn-based dungeon roguelite. You command the whole party, one square at a time.</p>
+      <p>Valaria is a hard, turn-based dungeon roguelite. You command the whole party, one square at a time.</p>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3.5">
         <NuxtLink to="/download" class="key key-large key-torch">
           Download Valaria
         </NuxtLink>
-        <span class="text-parch-300">In development, for Windows, Mac and Linux</span>
+        <span class="text-parch-300">Free and in development, for Windows, Mac and Linux</span>
       </div>
     </div>
   </section>
