@@ -16,6 +16,7 @@ function lastChange(...files: string[]) {
 const SITEMAP_PAGES = {
   '/': [
     'app/pages/index.vue',
+    'app/components/HeroCamp.vue',
     'app/components/PartyFour.vue',
     'app/components/TurningRoom.vue',
     'app/data/party.ts',
