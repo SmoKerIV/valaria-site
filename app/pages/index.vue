@@ -10,9 +10,10 @@ import { useSiteSeo } from '~/composables/useSiteSeo'
 import { gameSchema } from '~/data/schema'
 
 useSiteSeo({
-  title: 'Valaria: a hard, turn-based dungeon roguelite',
-  description: 'Valaria is a hard, turn-based dungeon roguelite. Take a party of four down three floors to the Crypt Warden. Free, for Windows, Mac and Linux.',
+  title: 'Valaria: a free, turn-based dungeon roguelite for PC',
+  description: 'A hard, turn-based dungeon crawler in pixel art. Take a party of four down three floors to the Crypt Warden. Free for Windows, Mac and Linux.',
   card: { heading: 'Four go down. Bring four back.', scene: 'camp' },
+  image: camp,
   cardAlt: 'Valaria. The party of four around a campfire at the crypt mouth.',
 })
 useSchemaOrg([

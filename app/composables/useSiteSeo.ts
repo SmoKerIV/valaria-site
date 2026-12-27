@@ -13,6 +13,8 @@ interface SiteSeo {
   /** The words on the sharing card. */
   card: { heading: string, scene: 'camp' | 'enemies' | 'warden' | 'party' }
   cardAlt: string
+  /** The page's main picture, for search engines. */
+  image?: string
 }
 
 /** Everything search engines and link previews read about one page. */
@@ -40,7 +42,16 @@ export function useSiteSeo(page: SiteSeo) {
   })
   defineOgImage('Card.takumi', page.card, { alt: page.cardAlt })
   useSchemaOrg([
-    defineWebPage({ name: page.title, description: page.description }),
+    defineWebPage({
+      name: page.title,
+      description: page.description,
+      ...(path === '/' && {
+        about: { '@id': `${SITE.url}/#game` },
+      }),
+      ...(page.image && {
+        primaryImageOfPage: { '@type': 'ImageObject', 'url': `${SITE.url}${page.image}` },
+      }),
+    }),
     ...(page.crumb
       ? [
           defineBreadcrumb({

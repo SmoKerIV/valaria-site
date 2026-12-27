@@ -10,6 +10,7 @@ export function gameSchema(screenshots: string[]) {
     'url': SITE.url,
     'description': SITE.description,
     'genre': ['Roguelite', 'Turn-based', 'Dungeon crawler'],
+    'playMode': 'https://schema.org/SinglePlayer',
     'applicationCategory': 'GameApplication',
     'operatingSystem': 'Windows, macOS, Linux',
     'gamePlatform': ['Windows', 'macOS', 'Linux'],
@@ -17,8 +18,9 @@ export function gameSchema(screenshots: string[]) {
     'creativeWorkStatus': 'In development',
     'downloadUrl': RELEASE_PAGE,
     'installUrl': `${SITE.url}/download`,
-    'image': `${SITE.url}/icon-512.png`,
+    'image': [...screenshots, '/icon-512.png'].map(path => `${SITE.url}${path}`),
     'screenshot': screenshots.map(path => `${SITE.url}${path}`),
+    'isAccessibleForFree': true,
     'offers': { '@type': 'Offer', 'price': 0, 'priceCurrency': 'USD' },
     'publisher': { '@id': `${SITE.url}/#identity` },
   }
