@@ -12,7 +12,7 @@ export const RELEASE_PAGE = RELEASES
 
 export const LICENCES = `${RELEASES}/download/LICENSES.txt`
 
-export const GAME_VERSION = '0.9.12-demo'
+export const GAME_VERSION = '0.9.13-demo'
 
 export const DOWNLOADS = {
   windows: file('Valaria-windows.zip'),
