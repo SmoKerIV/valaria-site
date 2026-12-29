@@ -1,4 +1,4 @@
-import { GAME_VERSION, RELEASE_PAGE } from '~/data/downloads'
+import { RELEASE_PAGE } from '~/data/downloads'
 import { SITE } from '~/data/site'
 
 /** The game itself, for search engines. True facts only: no ratings, no release date. */
@@ -14,7 +14,6 @@ export function gameSchema(screenshots: string[]) {
     'applicationCategory': 'GameApplication',
     'operatingSystem': 'Windows, macOS, Linux',
     'gamePlatform': ['Windows', 'macOS', 'Linux'],
-    'softwareVersion': GAME_VERSION,
     'creativeWorkStatus': 'In development',
     'downloadUrl': RELEASE_PAGE,
     'installUrl': `${SITE.url}/download`,
